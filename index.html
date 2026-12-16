@@ -1453,9 +1453,10 @@
     document.getElementById("m-spec").onclick = () => { state.modalMode = "spec"; updateModal(); };
 
     document.getElementById("m-copy").onclick = (e) => {
+      const btn = e.currentTarget;
       navigator.clipboard?.writeText(document.getElementById("m-prompt").value);
-      e.currentTarget.textContent = COPY.copied;
-      setTimeout(() => { e.currentTarget.textContent = COPY.copyPrompt; }, 1200);
+      btn.textContent = COPY.copied;
+      setTimeout(() => { btn.textContent = COPY.copyPrompt; }, 1200);
     };
     document.getElementById("theme-btn").onclick = () => {
       const root = document.documentElement;
