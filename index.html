@@ -149,28 +149,6 @@
       border-color: var(--border-hover);
       background: var(--card-hover);
     }
-    .lang-select {
-      height: 36px;
-      padding: 0 30px 0 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background-color: var(--card);
-      color: var(--fg-secondary);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      outline: none;
-      appearance: none;
-      -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 10px center;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .lang-select:hover, .lang-select:focus {
-      color: var(--fg);
-      border-color: var(--border-hover);
-    }
     .icon-btn {
       height: 36px;
       width: 36px;
@@ -1010,7 +988,6 @@
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
           <span id="nav-random-lbl">Random Style</span>
         </button>
-        <select class="lang-select" id="lang-select" aria-label="Language"></select>
         <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle theme">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
@@ -1145,93 +1122,43 @@
   <script src="./styles-data.js"></script>
   <script>
     const DATA = window.EXPLAINER_GALLERY_DATA || { stations: [], styles: [] };
-    const LOCALES = [
-      { code: "en", label: "EN", htmlLang: "en" },
-      { code: "de", label: "DE", htmlLang: "de" },
-      { code: "zh-CN", label: "简中", htmlLang: "zh-CN" },
-      { code: "ja", label: "日本語", htmlLang: "ja" },
-      { code: "ko", label: "한국어", htmlLang: "ko" },
-      { code: "fr", label: "FR", htmlLang: "fr" },
-      { code: "pt-BR", label: "PT-BR", htmlLang: "pt-BR" },
-      { code: "es", label: "ES", htmlLang: "es" },
-    ];
 
-    const PACKS = {
-      en: {
-        eyebrow: "MOTION ARCHIVE · LIVE 60FPS PREVIEWS",
-        h1: "Curated <em>motion &amp; 3D styles</em>, ready to preview.",
-        desc: "Explore 132 interactive animation templates across 8 collections. Preview every style live in 16:9 or 9:16 and copy its prompt in one click.",
-        browse: "Browse 132 Styles",
-        surprise: "Open Screening Room",
-        random: "Random Style",
-        search: "Search 132 styles...",
-        categories: "Collections",
-        featuredNav: "Flagship 3D Worlds",
-        allNav: "All Styles",
-        featuredTitle: "Flagship 3D Physical Worlds",
-        featuredSub: "Real shadows, optical materials, and cinematic motion — click any card to preview live at 60fps.",
-        allTitle: "All Video Styles",
-        allSub: "Click any card to launch a live 16:9 or 9:16 preview and copy its prompt.",
-        countSuffix: "styles",
-        liveBadge: "Live 60fps",
-        copyPrompt: "Copy prompt",
-        copied: "Copied",
-        inspect: "Screening Room",
-        stations: {
-          "01-product-launch": "Product & Launches",
-          "02-viral-shorts": "Shorts & Fast Hooks",
-          "03-ai-tech": "AI & Dev Workflows",
-          "04-documentary": "Investigations & Essays",
-          "05-finance-maps": "Business & Global Maps",
-          "06-science-3d": "3D Worlds & Science",
-          "07-courses-books": "Mindset & Visual Books",
-          "08-creative-brand": "Cinema & Brand Craft",
-        },
-        showcase: {
-          "vox-halftone": "Maps",
-          "kurzgesagt-cosmos": "Cosmos",
-          "wealth-scale-skyscraper": "Scale Tower",
-          "domino-chain-3d": "Dominoes",
-          "macbook-3d-showcase": "3D Laptop",
-        },
+    const COPY = {
+      eyebrow: "MOTION ARCHIVE · LIVE 60FPS PREVIEWS",
+      h1: "Curated <em>motion &amp; 3D styles</em>, ready to preview.",
+      desc: "Explore 132 interactive animation templates across 8 collections. Preview every style live in 16:9 or 9:16 and copy its prompt in one click.",
+      browse: "Browse 132 Styles",
+      surprise: "Open Screening Room",
+      random: "Random Style",
+      search: "Search 132 styles...",
+      categories: "Collections",
+      featuredNav: "Flagship 3D Worlds",
+      allNav: "All Styles",
+      featuredTitle: "Flagship 3D Physical Worlds",
+      featuredSub: "Real shadows, optical materials, and cinematic motion — click any card to preview live at 60fps.",
+      allTitle: "All Video Styles",
+      allSub: "Click any card to launch a live 16:9 or 9:16 preview and copy its prompt.",
+      countSuffix: "styles",
+      liveBadge: "Live 60fps",
+      copyPrompt: "Copy prompt",
+      copied: "Copied",
+      inspect: "Screening Room",
+      stations: {
+        "01-product-launch": "Product & Launches",
+        "02-viral-shorts": "Shorts & Fast Hooks",
+        "03-ai-tech": "AI & Dev Workflows",
+        "04-documentary": "Investigations & Essays",
+        "05-finance-maps": "Business & Global Maps",
+        "06-science-3d": "3D Worlds & Science",
+        "07-courses-books": "Mindset & Visual Books",
+        "08-creative-brand": "Cinema & Brand Craft",
       },
-      de: {
-        eyebrow: "MOTION ARCHIV · LIVE 60FPS VORSCHAU",
-        h1: "Kuratierte <em>Motion- &amp; 3D-Stile</em>, sofort testen.",
-        desc: "Entdecke 132 interaktive Animations-Templates in 8 Kategorien. Öffne jeden Stil live in 16:9 oder 9:16 und kopiere den passenden Prompt mit einem Klick.",
-        browse: "Alle 132 Stile ansehen",
-        surprise: "Vorführraum öffnen",
-        random: "Zufälliger Stil",
-        search: "132 Stile durchsuchen...",
-        categories: "Kollektionen",
-        featuredNav: "Flaggschiff 3D-Welten",
-        allNav: "Alle Stile",
-        featuredTitle: "Flaggschiff 3D-Welten",
-        featuredSub: "Echte Schatten, optische Materialien und flüssige Kamerafahrten — klicke auf eine Karte für die Live-Vorschau.",
-        allTitle: "Alle Video-Stile",
-        allSub: "Klicke auf eine Karte für die Live-Vorschau in 16:9 oder 9:16 und kopiere den Prompt.",
-        countSuffix: "Stile",
-        liveBadge: "Live 60fps",
-        copyPrompt: "Prompt kopieren",
-        copied: "Kopiert",
-        inspect: "Vollbild",
-        stations: {
-          "01-product-launch": "Produkt-Launches",
-          "02-viral-shorts": "Shorts & Reels",
-          "03-ai-tech": "AI & Tech-Workflows",
-          "04-documentary": "Doku & Investigation",
-          "05-finance-maps": "Business & Weltkarten",
-          "06-science-3d": "3D-Welten & Wissenschaft",
-          "07-courses-books": "Mindset & Buch-Essays",
-          "08-creative-brand": "Kino & Brand-Design",
-        },
-        showcase: {
-          "vox-halftone": "Karten",
-          "kurzgesagt-cosmos": "Kosmos",
-          "wealth-scale-skyscraper": "Skala-Turm",
-          "domino-chain-3d": "Domino",
-          "macbook-3d-showcase": "3D Laptop",
-        },
+      showcase: {
+        "vox-halftone": "Maps",
+        "kurzgesagt-cosmos": "Cosmos",
+        "wealth-scale-skyscraper": "Scale Tower",
+        "domino-chain-3d": "Dominoes",
+        "macbook-3d-showcase": "3D Laptop",
       },
     };
 
@@ -1243,17 +1170,7 @@
       "macbook-3d-showcase",
     ];
 
-    function resolveInitialLang() {
-      const raw = (new URLSearchParams(window.location.search).get("lang") || "").trim();
-      if (PACKS[raw]) return raw;
-      if (LOCALES.some((l) => l.code === raw)) return raw;
-      const nav = (navigator.language || "").toLowerCase();
-      if (nav.startsWith("de")) return "de";
-      return "en";
-    }
-
     const state = {
-      lang: resolveInitialLang(),
       station: DATA.stations.find((st) => "#" + st.id === window.location.hash)?.id || "all",
       query: "",
       sort: "curated",
@@ -1262,34 +1179,7 @@
       modalMode: "16:9",
     };
 
-    function T() { return PACKS[state.lang] || PACKS.en; }
-    function isZh() { return state.lang === "zh-CN"; }
-
-    const langSelect = document.getElementById("lang-select");
-    LOCALES.forEach((l) => {
-      const opt = document.createElement("option");
-      opt.value = l.code;
-      opt.textContent = l.label;
-      langSelect.appendChild(opt);
-    });
-    langSelect.value = state.lang;
-    langSelect.onchange = (e) => {
-      state.lang = e.target.value;
-      const url = new URL(window.location.href);
-      if (state.lang === "en") url.searchParams.delete("lang");
-      else url.searchParams.set("lang", state.lang);
-      window.history.replaceState({}, "", url.toString());
-      render();
-      if (document.getElementById("modal-bg").classList.contains("open")) updateModal();
-    };
-
     function promptFor(s, aspect = "16:9") {
-      if (state.lang === "de") {
-        return `Erstelle ein ${aspect}-Video im Stil "${s.titleEn}" (${s.id}) zum Thema: ${s.demoTitleEn}`;
-      }
-      if (state.lang === "zh-CN") {
-        return `使用 ${s.id}（${s.titleZh}）风格制作一支 ${aspect} 视频，主题：${s.demoTitleZh}`;
-      }
       return `Create a ${aspect} video in the ${s.titleEn} (${s.id}) style about: ${s.demoTitleEn}`;
     }
 
@@ -1307,14 +1197,13 @@
     }
 
     function renderHeroPills() {
-      const t = T();
       const wrap = document.getElementById("stage-pills");
       wrap.innerHTML = "";
       SHOWCASE_IDS.forEach((id) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "stage-pill" + (state.heroId === id ? " active" : "");
-        b.textContent = (t.showcase && t.showcase[id]) || id;
+        b.textContent = (COPY.showcase && COPY.showcase[id]) || id;
         b.onclick = () => {
           state.heroId = id;
           syncHeroStage();
@@ -1322,23 +1211,19 @@
         };
         wrap.appendChild(b);
       });
-      document.getElementById("hero-open-label").textContent = t.inspect;
+      document.getElementById("hero-open-label").textContent = COPY.inspect;
     }
 
     function render() {
-      const t = T();
-      const zh = isZh();
-      document.documentElement.lang = state.lang;
-      langSelect.value = state.lang;
-
-      document.getElementById("hero-eyebrow").textContent = t.eyebrow;
-      document.getElementById("hero-h1").innerHTML = t.h1;
-      document.getElementById("hero-desc").textContent = t.desc;
-      document.querySelector("#hero-browse span").textContent = t.browse;
-      document.getElementById("hero-surprise-lbl").textContent = t.surprise;
-      document.getElementById("nav-random-lbl").textContent = t.random;
-      document.getElementById("search").placeholder = t.search;
-      document.getElementById("cat-heading").textContent = t.categories;
+      document.documentElement.lang = "en";
+      document.getElementById("hero-eyebrow").textContent = COPY.eyebrow;
+      document.getElementById("hero-h1").innerHTML = COPY.h1;
+      document.getElementById("hero-desc").textContent = COPY.desc;
+      document.querySelector("#hero-browse span").textContent = COPY.browse;
+      document.getElementById("hero-surprise-lbl").textContent = COPY.surprise;
+      document.getElementById("nav-random-lbl").textContent = COPY.random;
+      document.getElementById("search").placeholder = COPY.search;
+      document.getElementById("cat-heading").textContent = COPY.categories;
 
       renderHeroPills();
       syncHeroStage();
@@ -1359,22 +1244,22 @@
         nav.appendChild(button);
       }
 
-      if (featured.length) addFilter("featured", t.featuredNav, featured.length);
-      addFilter("all", t.allNav, DATA.styles.length);
+      if (featured.length) addFilter("featured", COPY.featuredNav, featured.length);
+      addFilter("all", COPY.allNav, DATA.styles.length);
 
       const div = document.createElement("div");
       div.className = "side-divider";
       nav.appendChild(div);
 
-      const stationLabel = (st) => t.stations?.[st.id] || (zh ? st.titleZh : st.titleEn);
+      const stationLabel = (st) => COPY.stations[st.id] || st.titleEn;
       DATA.stations.forEach((st) => addFilter(st.id, stationLabel(st), st.styles.length));
 
       const activeSt = DATA.stations.find((st) => st.id === state.station);
       let selection = DATA.styles;
-      let title = t.allTitle;
+      let title = COPY.allTitle;
       if (state.station === "featured") {
         selection = featured;
-        title = t.featuredTitle;
+        title = COPY.featuredTitle;
       } else if (activeSt) {
         selection = DATA.styles.filter((s) => s.station === activeSt.id);
         title = stationLabel(activeSt);
@@ -1387,7 +1272,7 @@
       const matched = selection
         .filter((s) => {
           if (!q) return true;
-          return [s.id, s.titleEn, s.titleZh, s.taglineEn, s.taglineZh, s.stationTitleEn, s.stationTitleZh, ...(s.tech || [])]
+          return [s.id, s.titleEn, s.taglineEn, s.stationTitleEn, ...(s.tech || [])]
             .join(" ")
             .toLowerCase()
             .includes(q);
@@ -1408,8 +1293,8 @@
         });
 
       document.getElementById("grid-title").textContent = title;
-      document.getElementById("grid-sub").textContent = state.station === "featured" ? t.featuredSub : t.allSub;
-      document.getElementById("grid-count").textContent = `${matched.length} ${t.countSuffix}`;
+      document.getElementById("grid-sub").textContent = state.station === "featured" ? COPY.featuredSub : COPY.allSub;
+      document.getElementById("grid-count").textContent = `${matched.length} ${COPY.countSuffix}`;
 
       const grid = document.getElementById("grid");
       grid.innerHTML = "";
@@ -1432,7 +1317,7 @@
         const dots = (s.palette || []).slice(0, 4).map(
           (col) => `<span class="palette-dot" style="background:${col}"></span>`
         ).join("");
-        const catName = t.stations?.[s.station] || (zh ? s.stationTitleZh : s.stationTitleEn);
+        const catName = COPY.stations[s.station] || s.stationTitleEn;
 
         card.innerHTML = `
           <div class="thumb">
@@ -1440,17 +1325,17 @@
             <div class="play-overlay">
               <span class="play-chip">
                 <svg width="9" height="9" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l10 5.5-10 5.5V2.5z"/></svg>
-                <span>${t.liveBadge}</span>
+                <span>${COPY.liveBadge}</span>
               </span>
               <span class="play-chip">${durStr}</span>
             </div>
           </div>
           <div class="card-info">
             <div class="card-row-1">
-              <span class="card-name">${zh ? s.titleZh : s.titleEn}</span>
+              <span class="card-name">${s.titleEn}</span>
               <span class="palette-dots">${dots}</span>
             </div>
-            <p class="card-summary">${zh ? s.taglineZh : s.taglineEn}</p>
+            <p class="card-summary">${s.taglineEn}</p>
             <div class="card-foot">
               <span class="card-cat">${catName}</span>
               <span>16:9 · 9:16</span>
@@ -1460,7 +1345,7 @@
 
         if (!s.hasCard) {
           const cover = card.querySelector(".thumb-title");
-          cover.textContent = zh ? s.demoTitleZh : s.demoTitleEn;
+          cover.textContent = s.demoTitleEn;
           cover.style.setProperty("--accent-c", (s.palette && s.palette[1]) || "#e4b45e");
         }
         card.onclick = () => openModal(s);
@@ -1479,20 +1364,18 @@
     function updateModal() {
       const s = state.activeStyle;
       if (!s) return;
-      const t = T();
-      const zh = isZh();
-      document.getElementById("m-title").textContent = zh ? s.titleZh : s.titleEn;
+      document.getElementById("m-title").textContent = s.titleEn;
       document.getElementById("m-slug").textContent = s.id;
       document.getElementById("m-16").classList.toggle("active", state.modalMode === "16:9");
       document.getElementById("m-9").classList.toggle("active", state.modalMode === "9:16");
       document.getElementById("m-spec").classList.toggle("active", state.modalMode === "spec");
-      document.getElementById("m-copy").textContent = t.copyPrompt;
+      document.getElementById("m-copy").textContent = COPY.copyPrompt;
 
       // Render palette swatches + best-for tags
       const chips = document.getElementById("m-chips");
       chips.innerHTML = "";
-      const catLabel = t.stations?.[s.station] || (zh ? s.stationTitleZh : s.stationTitleEn);
-      const chipItems = [catLabel, `${s.duration || 20}s`, ...(zh ? (s.bestForZh || []) : (s.bestForEn || [])).slice(0, 2)];
+      const catLabel = COPY.stations[s.station] || s.stationTitleEn;
+      const chipItems = [catLabel, `${s.duration || 20}s`, ...(s.bestForEn || []).slice(0, 2)];
       chipItems.forEach((txt) => {
         if (!txt) return;
         const span = document.createElement("span");
@@ -1512,7 +1395,7 @@
           navigator.clipboard?.writeText(hex);
           const lbl = btn.querySelector("span:last-child");
           const orig = lbl.textContent;
-          lbl.textContent = t.copied;
+          lbl.textContent = COPY.copied;
           setTimeout(() => { lbl.textContent = orig; }, 900);
         };
         swatches.appendChild(btn);
@@ -1571,8 +1454,8 @@
 
     document.getElementById("m-copy").onclick = (e) => {
       navigator.clipboard?.writeText(document.getElementById("m-prompt").value);
-      e.currentTarget.textContent = T().copied;
-      setTimeout(() => { e.currentTarget.textContent = T().copyPrompt; }, 1200);
+      e.currentTarget.textContent = COPY.copied;
+      setTimeout(() => { e.currentTarget.textContent = COPY.copyPrompt; }, 1200);
     };
     document.getElementById("theme-btn").onclick = () => {
       const root = document.documentElement;
