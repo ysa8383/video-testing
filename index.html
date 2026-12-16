@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motion Studio · 132 Video Styles Catalog</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <meta name="description" content="Curated archive of 132 interactive 3D and motion video styles with live 16:9 and 9:16 previews." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0a0b0e;
+      --bg-elevated: #111318;
+      --card: #151820;
+      --card-hover: #1b1f29;
+      --seg-bg: #12151c;
+      --seg-active: #232834;
+      --border: rgba(244, 241, 234, 0.085);
+      --border-hover: rgba(228, 180, 94, 0.42);
+      --specular: rgba(255, 255, 255, 0.06);
+      --fg: #f4f1ea;
+      --fg-secondary: #b0b5c0;
+      --fg-muted: #767d8c;
+      --accent: #e4b45e;
+      --accent-soft: rgba(228, 180, 94, 0.14);
+      --accent-fg: #0b0c0f;
+      --primary-bg: #f4f1ea;
+      --primary-fg: #0a0b0e;
+      --hero-glow: radial-gradient(ellipse 68% 58% at 62% -10%, rgba(228, 180, 94, 0.13), transparent 70%);
+      --shadow-stage: 0 32px 80px rgba(0, 0, 0, 0.55);
+      --shadow-card: 0 18px 36px rgba(0, 0, 0, 0.34);
+    }
+    :root[data-theme="light"] {
+      --bg: #f6f3ec;
+      --bg-elevated: #ede8dd;
+      --card: #ffffff;
+      --card-hover: #fcfaf6;
+      --seg-bg: #e7e1d4;
+      --seg-active: #ffffff;
+      --border: rgba(20, 21, 24, 0.09);
+      --border-hover: rgba(168, 114, 26, 0.45);
+      --specular: rgba(255, 255, 255, 0.85);
+      --fg: #141518;
+      --fg-secondary: #4e535d;
+      --fg-muted: #7b808a;
+      --accent: #a8721a;
+      --accent-soft: rgba(168, 114, 26, 0.1);
+      --accent-fg: #ffffff;
+      --primary-bg: #141518;
+      --primary-fg: #f6f3ec;
+      --hero-glow: radial-gradient(ellipse 68% 58% at 62% -10%, rgba(168, 114, 26, 0.08), transparent 70%);
+      --shadow-stage: 0 24px 60px rgba(20, 21, 24, 0.11);
+      --shadow-card: 0 14px 32px rgba(20, 21, 24, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    /* Sticky Studio Header */
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      max-width: 1460px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: block;
+    }
+    .brand-tag {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      background: var(--accent-soft);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-cta {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .nav-cta:hover {
+      border-color: var(--border-hover);
+      background: var(--card-hover);
+    }
+    .lang-select {
+      height: 36px;
+      padding: 0 30px 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--fg-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-select:hover, .lang-select:focus {
+      color: var(--fg);
+      border-color: var(--border-hover);
+    }
+    .icon-btn {
+      height: 36px;
+      width: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover { color: var(--fg); border-color: var(--border-hover); }
+
+    /* Editorial Studio Hero */
+    .hero-section {
+      background-image: var(--hero-glow);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 58px 36px 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 56px;
+      align-items: center;
+    }
+    .hero-copy { min-width: 0; }
+    .hero-eyebrow {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 3.6vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+    .hero h1 em {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+    }
+    .hero-desc {
+      margin: 0 0 28px;
+      max-width: 500px;
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--fg-secondary);
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .btn-primary {
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary-bg);
+      color: var(--primary-fg);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.92; }
+    .btn-secondary {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: var(--card-hover);
+    }
+    .hero-metrics {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .metric-val {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--fg);
+    }
+    .metric-lbl {
+      margin-top: 4px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+    .metric-sep {
+      width: 1px;
+      height: 32px;
+      background: var(--border);
+    }
+
+    /* Right Screening Stage */
+    .hero-stage-card {
+      min-width: 0;
+      border-radius: 16px;
+      padding: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-stage), inset 0 1px 0 var(--specular);
+    }
+    .hero-stage-viewport {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #060709;
+      cursor: pointer;
+    }
+    .hero-stage-viewport iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      pointer-events: none;
+    }
+    .hero-stage-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(10, 11, 14, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #f4f1ea;
+    }
+    .hero-stage-bar {
+      padding: 10px 6px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stage-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .stage-pills::-webkit-scrollbar { display: none; }
+    .stage-pill {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--fg-muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .stage-pill:hover { color: var(--fg); }
+    .stage-pill.active {
+      background: var(--seg-bg);
+      border-color: var(--border);
+      color: var(--fg);
+      font-weight: 600;
+    }
+    .stage-expand {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      flex-shrink: 0;
+      transition: opacity 0.15s ease;
+    }
+    .stage-expand:hover { opacity: 0.85; }
+
+    /* Workspace Layout */
+    .workspace {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 46px 36px 112px;
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+      gap: 52px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 86px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-svg {
+      position: absolute;
+      left: 12px;
+      color: var(--fg-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 34px 0 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input::placeholder { color: var(--fg-muted); }
+    .search-input:focus {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .kbd-slash {
+      position: absolute;
+      right: 10px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      color: var(--fg-muted);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      border-radius: 5px;
+      padding: 1px 6px;
+      line-height: 17px;
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: var(--seg-bg);
+      color: var(--fg-secondary);
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.show { display: inline-flex; }
+    .sort-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--seg-bg);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .sort-btn {
+      height: 28px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--fg-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .sort-btn:hover { color: var(--fg); }
+    .sort-btn.active {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    }
+    .nav-group-label {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      padding: 0 12px;
+      margin-bottom: 8px;
+    }
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .side-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 12px;
+    }
+    .side-link {
+      width: 100%;
+      min-height: 40px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--fg-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .side-link:hover {
+      background: var(--card);
+      color: var(--fg);
+    }
+    .side-link.active {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--fg);
+      font-weight: 600;
+    }
+    .side-link.active .side-label { color: var(--accent); }
+    .side-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .side-count {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--fg-muted);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      flex-shrink: 0;
+    }
+
+    /* Catalog Content Header & Grid */
+    .content-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .content-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .content-sub {
+      display: block;
+      font-size: 13.5px;
+      color: var(--fg-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .result-count {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11.5px;
+      color: var(--fg-secondary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      flex-shrink: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 64px 24px;
+      text-align: center;
+      border-radius: 16px;
+      border: 1px dashed var(--border);
+      background: var(--card);
+      color: var(--fg-secondary);
+    }
+    .bezel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 1px 0 var(--specular);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, background 0.18s ease, box-shadow 0.22s ease;
+    }
+    .bezel-card:hover {
+      background: var(--card-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--specular);
+    }
+    .thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #0b0c10;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .thumb-title {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 8%;
+      color: #f4f1ea;
+      background: radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--accent-c, #e4b45e) 28%, transparent), transparent 72%), #111318;
+      font-size: clamp(15px, 1.5vw, 21px);
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      text-wrap: balance;
+    }
+    .bezel-card:hover .thumb img { transform: scale(1.03); }
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 9, 12, 0.72) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px;
+    }
+    .bezel-card:hover .play-overlay { opacity: 1; }
+    .play-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(10, 11, 14, 0.84);
+      backdrop-filter: blur(8px);
+      color: #f4f1ea;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .card-info {
+      padding: 13px 8px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--fg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .palette-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .palette-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .card-summary {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--fg-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-foot {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      color: var(--fg-muted);
+    }
+    .card-cat {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 1180px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 980px) {
+      .topbar { padding: 0 20px; }
+      .brand-tag, .nav-cta { display: none; }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+        padding: 34px 20px;
+      }
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding: 24px 20px 80px;
+      }
+      .sidebar { position: static; gap: 14px; }
+      .nav-group-label, .side-divider { display: none; }
+      .side-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        gap: 8px;
+        scrollbar-width: none;
+      }
+      .side-nav::-webkit-scrollbar { display: none; }
+      .side-link {
+        width: auto;
+        flex-shrink: 0;
+        min-height: 36px;
+        padding: 0 12px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        font-size: 12.5px;
+      }
+      .side-link.active {
+        background: var(--primary-bg);
+        color: var(--primary-fg);
+        border-color: var(--primary-bg);
+      }
+      .side-link.active .side-label { color: inherit; }
+      .side-link.active .side-count { background: transparent; color: inherit; opacity: 0.75; }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 28px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--fg-muted);
+    }
+
+    /* Screening Room Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 6, 9, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .backdrop.open { display: flex; }
+    .dialog {
+      width: min(1180px, 96vw);
+      height: min(850px, 92vh);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.72), inset 0 1px 0 var(--specular);
+    }
+    .dialog-bar {
+      min-height: 58px;
+      padding: 10px 18px 10px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dialog-meta { display: flex; align-items: baseline; gap: 10px; min-width: 0; flex-wrap: wrap; }
+    .dialog-name { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .dialog-id { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; color: var(--fg-muted); }
+    .dialog-controls { display: flex; align-items: center; gap: 10px; }
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--seg-bg);
+      border: 1px solid var(--border);
+    }
+    .seg-item {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--fg-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-item.active {
+      background: var(--seg-active);
+      color: var(--fg);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--fg-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .close-btn:hover { color: var(--fg); border-color: var(--border-hover); }
+    .stage-box {
+      flex: 1;
+      position: relative;
+      background: #06070a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0;
+    }
+    .stage-box.portrait-mode {
+      padding: 16px;
+      background: radial-gradient(circle at center, #13161e 0%, #06070a 72%);
+    }
+    .stage-iframe { width: 100%; height: 100%; border: none; background: #06070a; }
+    .stage-box.portrait-mode .stage-iframe {
+      width: auto;
+      height: 100%;
+      aspect-ratio: 9 / 16;
+      max-width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .stage-spec {
+      display: none;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow-y: auto;
+      padding: 28px 34px;
+      background: var(--bg);
+      color: var(--fg-secondary);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+    .dialog-details {
+      padding: 10px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--fg-secondary);
+    }
+    .detail-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .detail-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 11.5px;
+      color: var(--fg-secondary);
+    }
+    .detail-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px 3px 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--fg-secondary);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+    .swatch-btn:hover { border-color: var(--border-hover); color: var(--fg); }
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .dialog-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .prompt-field {
+      flex: 1;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      outline: none;
+    }
+    .primary-btn {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 9px;
+      border: none;
+      background: var(--primary-bg);
+      color: var(--primary-fg);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <img class="brand-logo" src="./logo.svg" alt="Motion Studio" />
+        <span>Motion Studio</span>
+        <span class="brand-tag">132 Styles</span>
+      </a>
+      <div class="nav-actions">
+        <button class="nav-cta" id="nav-random" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          <span id="nav-random-lbl">Random Style</span>
+        </button>
+        <select class="lang-select" id="lang-select" aria-label="Language"></select>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle theme">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <section class="hero-section">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="hero-eyebrow" id="hero-eyebrow">MOTION ARCHIVE · LIVE 60FPS PREVIEWS</div>
+        <h1 id="hero-h1">Curated <em>motion &amp; 3D styles</em>, ready to preview.</h1>
+        <p class="hero-desc" id="hero-desc">Explore 132 deterministic animation templates across 8 collections. Inspect every style live in 16:9 or 9:16 and copy its prompt in one click.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#catalog" id="hero-browse">
+            <span>Browse 132 Styles</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+          <button class="btn-secondary" id="hero-surprise" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span id="hero-surprise-lbl">Open Screening Room</span>
+          </button>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-val">132</div>
+            <div class="metric-lbl" id="m-styles-lbl">Motion Styles</div>
+          </div>
+          <div class="metric-sep"></div>
+          <div>
+            <div class="metric-val">8</div>
+            <div class="metric-lbl" id="m-col-lbl">Collections</div>
+          </div>
+          <div class="metric-sep"></div>
+          <div>
+            <div class="metric-val">16:9 · 9:16</div>
+            <div class="metric-lbl" id="m-fmt-lbl">Native Aspect</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stage-card">
+        <div class="hero-stage-viewport" id="hero-viewport">
+          <span class="hero-stage-badge" id="hero-stage-badge">LIVE 60FPS</span>
+          <iframe id="hero-iframe" title="Featured Live 3D Stage"></iframe>
+        </div>
+        <div class="hero-stage-bar">
+          <div class="stage-pills" id="stage-pills"></div>
+          <button class="stage-expand" id="hero-open" type="button">
+            <span id="hero-open-label">Expand</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="workspace" id="catalog">
+    <aside class="sidebar">
+      <div class="search-box">
+        <svg class="search-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="search-input" id="search" type="text" />
+        <span class="kbd-slash" id="kbd-slash">/</span>
+        <button class="search-clear" id="search-clear" type="button" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div>
+        <div class="nav-group-label" id="sort-heading">Sort</div>
+        <div class="sort-bar">
+          <button class="sort-btn active" data-sort="curated" type="button">Curated</button>
+          <button class="sort-btn" data-sort="alpha" type="button">A–Z</button>
+          <button class="sort-btn" data-sort="duration" type="button">Duration</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-group-label" id="cat-heading">Collections</div>
+        <nav class="side-nav" id="side-nav"></nav>
+      </div>
+    </aside>
+
+    <main>
+      <div class="content-head">
+        <div>
+          <h2 class="content-title" id="grid-title"></h2>
+          <span class="content-sub" id="grid-sub"></span>
+        </div>
+        <span class="result-count" id="grid-count"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>Motion Studio · 132 Curated Video Styles</span>
+    <span>16:9 Landscape · 9:16 Vertical Reels · 60fps Live Previews</span>
+  </footer>
+
+  <div class="backdrop" id="modal-bg">
+    <div class="dialog">
+      <div class="dialog-bar">
+        <div class="dialog-meta">
+          <span class="dialog-name" id="m-title"></span>
+          <span class="dialog-id" id="m-slug"></span>
+        </div>
+        <div class="dialog-controls">
+          <div class="segmented">
+            <button class="seg-item" id="m-16" type="button">16:9</button>
+            <button class="seg-item" id="m-9" type="button">9:16</button>
+            <button class="seg-item" id="m-spec" type="button">Spec</button>
+          </div>
+          <button class="close-btn" id="m-close" type="button" aria-label="Close">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="stage-box" id="stage-box">
+        <iframe class="stage-iframe" id="m-frame" title="Live 60fps Preview"></iframe>
+        <pre class="stage-spec" id="m-spec-view"></pre>
+      </div>
+      <div class="dialog-details" id="m-details">
+        <div class="detail-chips" id="m-chips"></div>
+        <div class="detail-swatches" id="m-swatches"></div>
+      </div>
+      <div class="dialog-footer">
+        <input class="prompt-field" id="m-prompt" type="text" spellcheck="false" />
+        <button class="primary-btn" id="m-copy" type="button">Copy prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./styles-data.js"></script>
+  <script>
+    const DATA = window.EXPLAINER_GALLERY_DATA || { stations: [], styles: [] };
+    const LOCALES = [
+      { code: "en", label: "EN", htmlLang: "en" },
+      { code: "de", label: "DE", htmlLang: "de" },
+      { code: "zh-CN", label: "简中", htmlLang: "zh-CN" },
+      { code: "ja", label: "日本語", htmlLang: "ja" },
+      { code: "ko", label: "한국어", htmlLang: "ko" },
+      { code: "fr", label: "FR", htmlLang: "fr" },
+      { code: "pt-BR", label: "PT-BR", htmlLang: "pt-BR" },
+      { code: "es", label: "ES", htmlLang: "es" },
+    ];
+
+    const PACKS = {
+      en: {
+        eyebrow: "MOTION ARCHIVE · LIVE 60FPS PREVIEWS",
+        h1: "Curated <em>motion &amp; 3D styles</em>, ready to preview.",
+        desc: "Explore 132 interactive animation templates across 8 collections. Preview every style live in 16:9 or 9:16 and copy its prompt in one click.",
+        browse: "Browse 132 Styles",
+        surprise: "Open Screening Room",
+        random: "Random Style",
+        search: "Search 132 styles...",
+        categories: "Collections",
+        featuredNav: "Flagship 3D Worlds",
+        allNav: "All Styles",
+        featuredTitle: "Flagship 3D Physical Worlds",
+        featuredSub: "Real shadows, optical materials, and cinematic motion — click any card to preview live at 60fps.",
+        allTitle: "All Video Styles",
+        allSub: "Click any card to launch a live 16:9 or 9:16 preview and copy its prompt.",
+        countSuffix: "styles",
+        liveBadge: "Live 60fps",
+        copyPrompt: "Copy prompt",
+        copied: "Copied",
+        inspect: "Screening Room",
+        stations: {
+          "01-product-launch": "Product & Launches",
+          "02-viral-shorts": "Shorts & Fast Hooks",
+          "03-ai-tech": "AI & Dev Workflows",
+          "04-documentary": "Investigations & Essays",
+          "05-finance-maps": "Business & Global Maps",
+          "06-science-3d": "3D Worlds & Science",
+          "07-courses-books": "Mindset & Visual Books",
+          "08-creative-brand": "Cinema & Brand Craft",
+        },
+        showcase: {
+          "vox-halftone": "Maps",
+          "kurzgesagt-cosmos": "Cosmos",
+          "wealth-scale-skyscraper": "Scale Tower",
+          "domino-chain-3d": "Dominoes",
+          "macbook-3d-showcase": "3D Laptop",
+        },
+      },
+      de: {
+        eyebrow: "MOTION ARCHIV · LIVE 60FPS VORSCHAU",
+        h1: "Kuratierte <em>Motion- &amp; 3D-Stile</em>, sofort testen.",
+        desc: "Entdecke 132 interaktive Animations-Templates in 8 Kategorien. Öffne jeden Stil live in 16:9 oder 9:16 und kopiere den passenden Prompt mit einem Klick.",
+        browse: "Alle 132 Stile ansehen",
+        surprise: "Vorführraum öffnen",
+        random: "Zufälliger Stil",
+        search: "132 Stile durchsuchen...",
+        categories: "Kollektionen",
+        featuredNav: "Flaggschiff 3D-Welten",
+        allNav: "Alle Stile",
+        featuredTitle: "Flaggschiff 3D-Welten",
+        featuredSub: "Echte Schatten, optische Materialien und flüssige Kamerafahrten — klicke auf eine Karte für die Live-Vorschau.",
+        allTitle: "Alle Video-Stile",
+        allSub: "Klicke auf eine Karte für die Live-Vorschau in 16:9 oder 9:16 und kopiere den Prompt.",
+        countSuffix: "Stile",
+        liveBadge: "Live 60fps",
+        copyPrompt: "Prompt kopieren",
+        copied: "Kopiert",
+        inspect: "Vollbild",
+        stations: {
+          "01-product-launch": "Produkt-Launches",
+          "02-viral-shorts": "Shorts & Reels",
+          "03-ai-tech": "AI & Tech-Workflows",
+          "04-documentary": "Doku & Investigation",
+          "05-finance-maps": "Business & Weltkarten",
+          "06-science-3d": "3D-Welten & Wissenschaft",
+          "07-courses-books": "Mindset & Buch-Essays",
+          "08-creative-brand": "Kino & Brand-Design",
+        },
+        showcase: {
+          "vox-halftone": "Karten",
+          "kurzgesagt-cosmos": "Kosmos",
+          "wealth-scale-skyscraper": "Skala-Turm",
+          "domino-chain-3d": "Domino",
+          "macbook-3d-showcase": "3D Laptop",
+        },
+      },
+    };
+
+    const SHOWCASE_IDS = [
+      "vox-halftone",
+      "kurzgesagt-cosmos",
+      "wealth-scale-skyscraper",
+      "domino-chain-3d",
+      "macbook-3d-showcase",
+    ];
+
+    function resolveInitialLang() {
+      const raw = (new URLSearchParams(window.location.search).get("lang") || "").trim();
+      if (PACKS[raw]) return raw;
+      if (LOCALES.some((l) => l.code === raw)) return raw;
+      const nav = (navigator.language || "").toLowerCase();
+      if (nav.startsWith("de")) return "de";
+      return "en";
+    }
+
+    const state = {
+      lang: resolveInitialLang(),
+      station: DATA.stations.find((st) => "#" + st.id === window.location.hash)?.id || "all",
+      query: "",
+      sort: "curated",
+      heroId: "vox-halftone",
+      activeStyle: null,
+      modalMode: "16:9",
+    };
+
+    function T() { return PACKS[state.lang] || PACKS.en; }
+    function isZh() { return state.lang === "zh-CN"; }
+
+    const langSelect = document.getElementById("lang-select");
+    LOCALES.forEach((l) => {
+      const opt = document.createElement("option");
+      opt.value = l.code;
+      opt.textContent = l.label;
+      langSelect.appendChild(opt);
+    });
+    langSelect.value = state.lang;
+    langSelect.onchange = (e) => {
+      state.lang = e.target.value;
+      const url = new URL(window.location.href);
+      if (state.lang === "en") url.searchParams.delete("lang");
+      else url.searchParams.set("lang", state.lang);
+      window.history.replaceState({}, "", url.toString());
+      render();
+      if (document.getElementById("modal-bg").classList.contains("open")) updateModal();
+    };
+
+    function promptFor(s, aspect = "16:9") {
+      if (state.lang === "de") {
+        return `Erstelle ein ${aspect}-Video im Stil "${s.titleEn}" (${s.id}) zum Thema: ${s.demoTitleEn}`;
+      }
+      if (state.lang === "zh-CN") {
+        return `使用 ${s.id}（${s.titleZh}）风格制作一支 ${aspect} 视频，主题：${s.demoTitleZh}`;
+      }
+      return `Create a ${aspect} video in the ${s.titleEn} (${s.id}) style about: ${s.demoTitleEn}`;
+    }
+
+    function syncHeroStage() {
+      const frame = document.getElementById("hero-iframe");
+      const targetSrc = `./demos/${state.heroId}/index.html?aspect=16:9&hud=0`;
+      if (frame.getAttribute("src") !== targetSrc) {
+        frame.src = targetSrc;
+      }
+      const stObj = DATA.styles.find((x) => x.id === state.heroId);
+      const badge = document.getElementById("hero-stage-badge");
+      if (badge && stObj) {
+        badge.textContent = `LIVE 60FPS · ${stObj.titleEn.toUpperCase()}`;
+      }
+    }
+
+    function renderHeroPills() {
+      const t = T();
+      const wrap = document.getElementById("stage-pills");
+      wrap.innerHTML = "";
+      SHOWCASE_IDS.forEach((id) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "stage-pill" + (state.heroId === id ? " active" : "");
+        b.textContent = (t.showcase && t.showcase[id]) || id;
+        b.onclick = () => {
+          state.heroId = id;
+          syncHeroStage();
+          renderHeroPills();
+        };
+        wrap.appendChild(b);
+      });
+      document.getElementById("hero-open-label").textContent = t.inspect;
+    }
+
+    function render() {
+      const t = T();
+      const zh = isZh();
+      document.documentElement.lang = state.lang;
+      langSelect.value = state.lang;
+
+      document.getElementById("hero-eyebrow").textContent = t.eyebrow;
+      document.getElementById("hero-h1").innerHTML = t.h1;
+      document.getElementById("hero-desc").textContent = t.desc;
+      document.querySelector("#hero-browse span").textContent = t.browse;
+      document.getElementById("hero-surprise-lbl").textContent = t.surprise;
+      document.getElementById("nav-random-lbl").textContent = t.random;
+      document.getElementById("search").placeholder = t.search;
+      document.getElementById("cat-heading").textContent = t.categories;
+
+      renderHeroPills();
+      syncHeroStage();
+
+      const featured = DATA.styles.filter((s) => s.featured);
+      const nav = document.getElementById("side-nav");
+      nav.innerHTML = "";
+
+      function addFilter(id, label, count) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "side-link" + (state.station === id ? " active" : "");
+        button.setAttribute("aria-pressed", String(state.station === id));
+        button.innerHTML = '<span class="side-label"></span><span class="side-count"></span>';
+        button.querySelector(".side-label").textContent = label;
+        button.querySelector(".side-count").textContent = count;
+        button.onclick = () => { state.station = id; render(); };
+        nav.appendChild(button);
+      }
+
+      if (featured.length) addFilter("featured", t.featuredNav, featured.length);
+      addFilter("all", t.allNav, DATA.styles.length);
+
+      const div = document.createElement("div");
+      div.className = "side-divider";
+      nav.appendChild(div);
+
+      const stationLabel = (st) => t.stations?.[st.id] || (zh ? st.titleZh : st.titleEn);
+      DATA.stations.forEach((st) => addFilter(st.id, stationLabel(st), st.styles.length));
+
+      const activeSt = DATA.stations.find((st) => st.id === state.station);
+      let selection = DATA.styles;
+      let title = t.allTitle;
+      if (state.station === "featured") {
+        selection = featured;
+        title = t.featuredTitle;
+      } else if (activeSt) {
+        selection = DATA.styles.filter((s) => s.station === activeSt.id);
+        title = stationLabel(activeSt);
+      }
+
+      const q = state.query.trim().toLowerCase();
+      document.getElementById("search-clear").classList.toggle("show", q.length > 0);
+      document.getElementById("kbd-slash").style.display = q.length > 0 ? "none" : "block";
+
+      const matched = selection
+        .filter((s) => {
+          if (!q) return true;
+          return [s.id, s.titleEn, s.titleZh, s.taglineEn, s.taglineZh, s.stationTitleEn, s.stationTitleZh, ...(s.tech || [])]
+            .join(" ")
+            .toLowerCase()
+            .includes(q);
+        })
+        .sort((a, b) => {
+          if (state.sort === "alpha") {
+            return (a.titleEn || "").localeCompare(b.titleEn || "");
+          }
+          if (state.sort === "duration") {
+            return (b.duration || 20) - (a.duration || 20);
+          }
+          if (state.station === "all" || state.station === "featured") {
+            const fa = a.featured ? (a.featuredRank || 50) : 999 + (a.order || 0);
+            const fb = b.featured ? (b.featuredRank || 50) : 999 + (b.order || 0);
+            return fa - fb;
+          }
+          return (a.order || 0) - (b.order || 0);
+        });
+
+      document.getElementById("grid-title").textContent = title;
+      document.getElementById("grid-sub").textContent = state.station === "featured" ? t.featuredSub : t.allSub;
+      document.getElementById("grid-count").textContent = `${matched.length} ${t.countSuffix}`;
+
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+
+      if (!matched.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = `No styles found for "${state.query}". Try clearing your search filter.`;
+        grid.appendChild(empty);
+        return;
+      }
+
+      matched.forEach((s) => {
+        const card = document.createElement("article");
+        card.className = "bezel-card";
+        const imgHtml = s.hasCard
+          ? `<img src="./cards/${s.id}.webp" alt="${s.titleEn}" loading="lazy" />`
+          : '<div class="thumb-title"></div>';
+        const durStr = `0:${String(s.duration || 20).padStart(2, "0")}`;
+        const dots = (s.palette || []).slice(0, 4).map(
+          (col) => `<span class="palette-dot" style="background:${col}"></span>`
+        ).join("");
+        const catName = t.stations?.[s.station] || (zh ? s.stationTitleZh : s.stationTitleEn);
+
+        card.innerHTML = `
+          <div class="thumb">
+            ${imgHtml}
+            <div class="play-overlay">
+              <span class="play-chip">
+                <svg width="9" height="9" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l10 5.5-10 5.5V2.5z"/></svg>
+                <span>${t.liveBadge}</span>
+              </span>
+              <span class="play-chip">${durStr}</span>
+            </div>
+          </div>
+          <div class="card-info">
+            <div class="card-row-1">
+              <span class="card-name">${zh ? s.titleZh : s.titleEn}</span>
+              <span class="palette-dots">${dots}</span>
+            </div>
+            <p class="card-summary">${zh ? s.taglineZh : s.taglineEn}</p>
+            <div class="card-foot">
+              <span class="card-cat">${catName}</span>
+              <span>16:9 · 9:16</span>
+            </div>
+          </div>
+        `;
+
+        if (!s.hasCard) {
+          const cover = card.querySelector(".thumb-title");
+          cover.textContent = zh ? s.demoTitleZh : s.demoTitleEn;
+          cover.style.setProperty("--accent-c", (s.palette && s.palette[1]) || "#e4b45e");
+        }
+        card.onclick = () => openModal(s);
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(style) {
+      state.activeStyle = style;
+      state.modalMode = "16:9";
+      document.getElementById("m-prompt").value = promptFor(style, "16:9");
+      updateModal();
+      document.getElementById("modal-bg").classList.add("open");
+    }
+
+    function updateModal() {
+      const s = state.activeStyle;
+      if (!s) return;
+      const t = T();
+      const zh = isZh();
+      document.getElementById("m-title").textContent = zh ? s.titleZh : s.titleEn;
+      document.getElementById("m-slug").textContent = s.id;
+      document.getElementById("m-16").classList.toggle("active", state.modalMode === "16:9");
+      document.getElementById("m-9").classList.toggle("active", state.modalMode === "9:16");
+      document.getElementById("m-spec").classList.toggle("active", state.modalMode === "spec");
+      document.getElementById("m-copy").textContent = t.copyPrompt;
+
+      // Render palette swatches + best-for tags
+      const chips = document.getElementById("m-chips");
+      chips.innerHTML = "";
+      const catLabel = t.stations?.[s.station] || (zh ? s.stationTitleZh : s.stationTitleEn);
+      const chipItems = [catLabel, `${s.duration || 20}s`, ...(zh ? (s.bestForZh || []) : (s.bestForEn || [])).slice(0, 2)];
+      chipItems.forEach((txt) => {
+        if (!txt) return;
+        const span = document.createElement("span");
+        span.className = "detail-chip";
+        span.textContent = txt;
+        chips.appendChild(span);
+      });
+
+      const swatches = document.getElementById("m-swatches");
+      swatches.innerHTML = "";
+      (s.palette || []).slice(0, 5).forEach((hex) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch-btn";
+        btn.innerHTML = `<span class="swatch-dot" style="background:${hex}"></span><span>${hex}</span>`;
+        btn.onclick = () => {
+          navigator.clipboard?.writeText(hex);
+          const lbl = btn.querySelector("span:last-child");
+          const orig = lbl.textContent;
+          lbl.textContent = t.copied;
+          setTimeout(() => { lbl.textContent = orig; }, 900);
+        };
+        swatches.appendChild(btn);
+      });
+
+      const stageBox = document.getElementById("stage-box");
+      const frame = document.getElementById("m-frame");
+      const spec = document.getElementById("m-spec-view");
+
+      if (state.modalMode === "spec") {
+        stageBox.classList.remove("portrait-mode");
+        frame.style.display = "none";
+        frame.src = "about:blank";
+        spec.style.display = "block";
+        spec.textContent = s.styleMd || `${s.titleEn}\n\n${s.taglineEn}`;
+      } else {
+        spec.style.display = "none";
+        frame.style.display = "block";
+        const asp = state.modalMode === "9:16" ? "9:16" : "16:9";
+        stageBox.classList.toggle("portrait-mode", asp === "9:16");
+        frame.src = `./demos/${s.id}/index.html?aspect=${encodeURIComponent(asp)}`;
+        document.getElementById("m-prompt").value = promptFor(s, asp);
+      }
+    }
+
+    function openRandomStyle() {
+      if (!DATA.styles.length) return;
+      const idx = Math.floor(Math.random() * DATA.styles.length);
+      openModal(DATA.styles[idx]);
+    }
+
+    document.getElementById("hero-open").onclick = () => {
+      const s = DATA.styles.find((x) => x.id === state.heroId) || DATA.styles[0];
+      if (s) openModal(s);
+    };
+    document.getElementById("hero-viewport").onclick = () => {
+      const s = DATA.styles.find((x) => x.id === state.heroId) || DATA.styles[0];
+      if (s) openModal(s);
+    };
+    document.getElementById("hero-surprise").onclick = () => {
+      const s = DATA.styles.find((x) => x.id === state.heroId) || DATA.styles[0];
+      if (s) openModal(s);
+    };
+    document.getElementById("nav-random").onclick = openRandomStyle;
+
+    document.getElementById("m-close").onclick = () => {
+      document.getElementById("modal-bg").classList.remove("open");
+      document.getElementById("m-frame").src = "about:blank";
+    };
+    document.getElementById("modal-bg").onclick = (e) => {
+      if (e.target.id === "modal-bg") document.getElementById("m-close").click();
+    };
+    document.getElementById("m-16").onclick = () => { state.modalMode = "16:9"; updateModal(); };
+    document.getElementById("m-9").onclick = () => { state.modalMode = "9:16"; updateModal(); };
+    document.getElementById("m-spec").onclick = () => { state.modalMode = "spec"; updateModal(); };
+
+    document.getElementById("m-copy").onclick = (e) => {
+      navigator.clipboard?.writeText(document.getElementById("m-prompt").value);
+      e.currentTarget.textContent = T().copied;
+      setTimeout(() => { e.currentTarget.textContent = T().copyPrompt; }, 1200);
+    };
+    document.getElementById("theme-btn").onclick = () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    };
+    document.getElementById("search").oninput = (e) => {
+      state.query = e.target.value;
+      render();
+    };
+    document.getElementById("search-clear").onclick = () => {
+      state.query = "";
+      document.getElementById("search").value = "";
+      render();
+    };
+    document.querySelectorAll(".sort-btn").forEach((btn) => {
+      btn.onclick = () => {
+        state.sort = btn.dataset.sort;
+        document.querySelectorAll(".sort-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        render();
+      };
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+        e.preventDefault();
+        document.getElementById("search").focus();
+      } else if (e.key === "Escape" && document.getElementById("modal-bg").classList.contains("open")) {
+        document.getElementById("m-close").click();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
